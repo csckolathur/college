@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'one.css' %}">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <!-- Card -->
+            <div class="card shadow-lg">
+
+                <div class="card-header bg-success text-white text-center">
+                    <h4 class="mb-0">Edit Student Marks</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                       <div class="table-responsive">
+                            <table class="table table-bordered w-70 mx-auto">
+                                {{ form.as_table }}
+                            </table>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                ✅ Update Student
+                            </button>
+                        
+                            <a href="{% url 'home' %}" class="btn btn-warning">
+                                🏠 Home Page
+                            </a>
+                         </div>   
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

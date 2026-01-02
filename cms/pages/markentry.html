@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Mark Entry</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'one.css' %}">
+</head>
+<body class="bg-light">
+
+<div class="container text-center mt-5">
+
+    <h1 class="display-5 mb-4">Student Mark Entry</h1>
+
+    {% if status %}
+        <div class="alert alert-success mx-auto w-50">
+            {{ status }}
+        </div>
+    {% endif %}
+
+    <!-- FORM START -->
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="table-responsive">
+            <table class="table table-bordered w-50 mx-auto">
+                {{ values.as_table }}
+            </table>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3 px-4">
+            💾 Save Marks
+        </button>
+    </form>
+    <!-- FORM END -->
+
+    <div class="mt-4">
+        <a href="{% url 'home' %}" class="btn btn-warning px-4">
+            🏠 Home Page
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
